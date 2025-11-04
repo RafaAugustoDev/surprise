@@ -1,0 +1,166 @@
+body {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+canvas {
+    padding: 0;
+    margin: 0;
+}
+
+div.btnbg {
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap');
+
+.mensaje-romantico {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: white;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    z-index: 10;
+    padding: 0 20px;
+    max-width: 90vw;
+    font-weight: 800;
+    word-wrap: break-word;
+}
+
+/* --- ESTILOS PARA LA IMAGEN FINAL --- */
+.imagen-final {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Inicia pequeño y oculto (scale 0.5 y opacity 0) */
+    transform: translate(-50%, -50%) scale(0.5); 
+    width: 60vw;
+    max-width: 500px;
+    height: auto;
+    border-radius: 10px;
+    /* Sombra con efecto brillante/romántico */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 40px rgba(255, 192, 203, 0.5); 
+    opacity: 0;
+    transition: opacity 2s ease, transform 2s ease; /* Transición suave de 2 segundos */
+    z-index: 20;
+}
+
+/* --- ESTILOS PARA EL CORAZÓN FINAL --- */
+.corazon-final {
+    font-size: 8rem; /* Tamaño grande para el emoji */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0; /* Inicia oculto */
+    transition: opacity 1s ease-out, transform 0.5s ease-out; /* Transiciones suaves */
+    z-index: 25; /* Encima de la imagen */
+    pointer-events: none;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 105, 180, 0.5); 
+}
+
+/* --- ESTILOS PARA LA PANTALLA DE INICIO (OVERLAY) --- */
+.inicio-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Fondo oscuro semi-transparente */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 50; /* Debe estar por encima de todo */
+    font-family: 'Playfair Display', sans-serif;
+    transition: opacity 1s ease;
+}
+
+.inicio-overlay h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Great Vibes', cursive;
+}
+
+.inicio-overlay p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+#iniciarBoton {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #ff69b4; /* Pink */
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+#iniciarBoton:hover {
+    background-color: #ff47a5;
+    transform: scale(1.05);
+}
+
+
+/* --- MEDIA QUERIES (Responsivo) --- */
+@media (max-width: 768px) {
+    body {
+        height: auto;
+    }
+
+    .mensaje-romantico {
+        font-size: 2.5rem;
+        padding: 0 15px;
+        max-width: 95vw;
+    }
+    
+    .inicio-overlay h1 {
+        font-size: 2rem;
+    }
+    
+    .inicio-overlay p {
+        font-size: 1rem;
+    }
+    
+    #iniciarBoton {
+        padding: 12px 25px;
+        font-size: 1.2rem;
+    }
+
+    .imagen-final {
+        width: 80vw;
+    }
+
+    .corazon-final {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .mensaje-romantico {
+        font-size: 1.8rem;
+        padding: 0 10px;
+    }
+
+    .imagen-final {
+        width: 90vw;
+    }
+
+    .corazon-final {
+        font-size: 4rem;
+    }
+}
